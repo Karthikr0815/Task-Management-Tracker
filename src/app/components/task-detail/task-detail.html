@@ -1,0 +1,22 @@
+<div class="detail-container" *ngIf="task">
+    <mat-card>
+        <mat-card-header>
+            <div mat-card-avatar class="example-header-image"></div>
+            <mat-card-title>{{task.title}}</mat-card-title>
+            <mat-card-subtitle>{{task.priority | titlecase}} - {{task.status | titlecase}}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+            <p>{{task.description}}</p>
+            <p>Due Date: {{task.dueDate | date:'mediumDate'}}</p>
+        </mat-card-content>
+        <mat-card-actions>
+            <a mat-button [routerLink]="['/tasks', task.id, 'edit']" color="primary">EDIT</a>
+            <button mat-button color="warn" (click)="deleteTask()">DELETE</button>
+            <a mat-button routerLink="/tasks">BACK</a>
+        </mat-card-actions>
+    </mat-card>
+</div>
+<div *ngIf="!task" class="not-found">
+    <p>Task not found.</p>
+    <a mat-button routerLink="/tasks">Go to Task List</a>
+</div>
