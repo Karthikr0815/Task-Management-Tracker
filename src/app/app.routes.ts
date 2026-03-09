@@ -7,6 +7,8 @@ import { taskEditGuard } from './guards/task-edit.guard';
 export const routes: Routes = [
     { path: '', redirectTo: '/tasks', pathMatch: 'full' },
     { path: 'tasks', component: TaskList },
+    // Requirement 3: Navigation for Completed Tasks
+    { path: 'completed', component: TaskList, data: { filter: 'completed' } },
     { path: 'tasks/add', component: TaskForm },
     { path: 'tasks/:id', component: TaskDetail },
     { path: 'tasks/:id/edit', component: TaskForm, canActivate: [taskEditGuard] },

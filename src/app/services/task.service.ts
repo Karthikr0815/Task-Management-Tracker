@@ -1,29 +1,30 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Task } from '../models/task.model';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
 
 @Injectable({
     providedIn: 'root'
 })
 export class TaskService {
-    private tasksKey = 'angular-task-tracker-data';
+    // Port 3000 matches your 'npm run server' configuration
+    private apiUrl = 'http://localhost:3000/tasks'; 
     private tasksSubject = new BehaviorSubject<Task[]>([]);
     tasks$ = this.tasksSubject.asObservable();
 
-    constructor() {
-        this.loadTasks();
+    constructor(private http: HttpClient) {
+        this.refreshTasks();
     }
 
-    private loadTasks() {
-        const data = localStorage.getItem(this.tasksKey);
-        if (data) {
-            this.tasksSubject.next(JSON.parse(data));
-        }
-    }
-
-    private saveTasks(tasks: Task[]) {
-        localStorage.setItem(this.tasksKey, JSON.stringify(tasks));
-        this.tasksSubject.next(tasks);
+    /**
+     * Requirement 4 & 8: Re-fetches the latest data from the JSON server
+     * and updates the observable used by the UI.
+     */
+    refreshTasks(): void {
+        this.http.get<Task[]>(this.apiUrl).subscribe({
+            next: (tasks) => this.tasksSubject.next(tasks),
+            error: (err) => console.error('Failed to fetch tasks', err)
+        });
     }
 
     getTasks(): Observable<Task[]> {
@@ -34,25 +35,25 @@ export class TaskService {
         return this.tasksSubject.value.find(t => t.id === id);
     }
 
+    /**
+     * Requirement 4: Sends a POST request to save the new task to db.json.
+     * The 'tap' operator ensures the list refreshes only after the server responds.
+     */
     addTask(task: Task): void {
-        const currentTasks = this.tasksSubject.value;
-        const updatedTasks = [...currentTasks, task];
-        this.saveTasks(updatedTasks);
+        this.http.post<Task>(this.apiUrl, task).pipe(
+            tap(() => this.refreshTasks())
+        ).subscribe();
     }
 
     updateTask(updatedTask: Task): void {
-        const currentTasks = this.tasksSubject.value;
-        const index = currentTasks.findIndex(t => t.id === updatedTask.id);
-        if (index !== -1) {
-            const updatedTasks = [...currentTasks];
-            updatedTasks[index] = updatedTask;
-            this.saveTasks(updatedTasks);
-        }
+        this.http.put<Task>(`${this.apiUrl}/${updatedTask.id}`, updatedTask).pipe(
+            tap(() => this.refreshTasks())
+        ).subscribe();
     }
 
     deleteTask(id: string): void {
-        const currentTasks = this.tasksSubject.value;
-        const updatedTasks = currentTasks.filter(t => t.id !== id);
-        this.saveTasks(updatedTasks);
+        this.http.delete(`${this.apiUrl}/${id}`).pipe(
+            tap(() => this.refreshTasks())
+        ).subscribe();
     }
 }

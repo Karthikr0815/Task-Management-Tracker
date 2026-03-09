@@ -1,0 +1,69 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Setup Angular Project",
+      "description": "Initialize CLI and components",
+      "dueDate": "2026-03-01",
+      "priority": "high",
+      "status": "completed"
+    },
+    {
+      "id": "2",
+      "title": "Design Task Dashboard",
+      "description": "Create the main table view",
+      "dueDate": "2026-03-05",
+      "priority": "medium",
+      "status": "completed"
+    },
+    {
+      "id": "3",
+      "title": "Implement Services",
+      "description": "Connect to JSON server",
+      "dueDate": "2026-03-09",
+      "priority": "high",
+      "status": "pending"
+    },
+    {
+      "id": "4",
+      "title": "Add Form Validation",
+      "description": "Use Reactive Forms",
+      "dueDate": "2026-03-10",
+      "priority": "medium",
+      "status": "pending"
+    },
+    {
+      "id": "5",
+      "title": "Create Custom Pipes",
+      "description": "Filter by status and priority",
+      "dueDate": "2026-03-11",
+      "priority": "low",
+      "status": "pending"
+    },
+    {
+      "id": "6",
+      "title": "Build Productivity Tracker",
+      "description": "Add the progress bar logic",
+      "dueDate": "2026-03-12",
+      "priority": "high",
+      "status": "pending"
+    },
+    {
+      "id": "7",
+      "title": "Configure Routing",
+      "description": "Setup navigation and guards",
+      "dueDate": "2026-03-13",
+      "priority": "medium",
+      "status": "pending"
+    },
+    {
+      "id": "9",
+      "title": "Write Unit Tests",
+      "description": "Test the CRUD operations",
+      "dueDate": "2026-03-15",
+      "priority": "high",
+      "status": "pending"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

@@ -1,28 +1,37 @@
-<div class="task-list-container">
-    <h2>All Tasks</h2>
+<div class="task-list-container" style="padding: 20px;">
+    <h2>Task Dashboard</h2>
 
-    <div class="filters">
-        <mat-form-field>
-            <mat-label>Priority</mat-label>
+    <div class="productivity-section" style="margin-bottom: 30px; border: 1px solid #eee; padding: 15px; border-radius: 8px;">
+        <h3 style="margin-top: 0;">Overall Productivity</h3>
+        <mat-progress-bar mode="determinate" [value]="completionRate$ | async" color="primary"></mat-progress-bar>
+        <p style="margin-top: 10px; font-weight: 500;">
+            {{ (completionRate$ | async) | number:'1.0-0' }}% Tasks Completed
+        </p>
+    </div>
+
+    <div class="filters" style="display: flex; gap: 20px; margin-bottom: 20px;">
+        <mat-form-field appearance="outline">
+            <mat-label>Filter by Priority</mat-label>
             <mat-select [(ngModel)]="filterPriority">
-                <mat-option value="all">All</mat-option>
+                <mat-option value="all">All Priorities</mat-option>
                 <mat-option value="low">Low</mat-option>
                 <mat-option value="medium">Medium</mat-option>
                 <mat-option value="high">High</mat-option>
             </mat-select>
         </mat-form-field>
-        <mat-form-field>
-            <mat-label>Status</mat-label>
+
+        <mat-form-field appearance="outline">
+            <mat-label>Filter by Status</mat-label>
             <mat-select [(ngModel)]="filterStatus">
-                <mat-option value="all">All</mat-option>
+                <mat-option value="all">All Statuses</mat-option>
                 <mat-option value="pending">Pending</mat-option>
                 <mat-option value="completed">Completed</mat-option>
             </mat-select>
         </mat-form-field>
     </div>
 
-    <table mat-table [dataSource]="(tasks$ | async) | filterTasks:filterPriority:filterStatus" class="mat-elevation-z8">
-
+    <table mat-table [dataSource]="(tasks$ | async) | filterTasks:filterPriority:filterStatus" class="mat-elevation-z8" style="width: 100%;">
+        
         <ng-container matColumnDef="title">
             <th mat-header-cell *matHeaderCellDef> Title </th>
             <td mat-cell *matCellDef="let task"> {{task.title}} </td>
@@ -40,19 +49,23 @@
 
         <ng-container matColumnDef="dueDate">
             <th mat-header-cell *matHeaderCellDef> Due Date </th>
-            <td mat-cell *matCellDef="let task"> {{task.dueDate | date}} </td>
+            <td mat-cell *matCellDef="let task"> {{task.dueDate | date:'mediumDate'}} </td>
         </ng-container>
 
         <ng-container matColumnDef="actions">
             <th mat-header-cell *matHeaderCellDef> Actions </th>
             <td mat-cell *matCellDef="let task">
-                <a mat-button [routerLink]="['/tasks', task.id]" color="primary">View</a>
-                <a mat-button [routerLink]="['/tasks', task.id, 'edit']" color="accent">Edit</a>
-                <button mat-button color="warn" (click)="deleteTask(task.id)">Delete</button>
+                <a mat-icon-button [routerLink]="['/tasks', task.id]" color="primary" title="View"><mat-icon>visibility</mat-icon></a>
+                <a mat-icon-button [routerLink]="['/tasks', task.id, 'edit']" color="accent" title="Edit"><mat-icon>edit</mat-icon></a>
+                <button mat-icon-button color="warn" (click)="deleteTask(task.id)" title="Delete"><mat-icon>delete</mat-icon></button>
             </td>
         </ng-container>
 
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
         <tr mat-row *matRowDef="let row; columns: displayedColumns;" [appHighlight]="row"></tr>
     </table>
+
+    <div *ngIf="((tasks$ | async) | filterTasks:filterPriority:filterStatus)?.length === 0" style="text-align: center; padding: 40px; color: gray;">
+        <p>No tasks found matching your filters.</p>
+    </div>
 </div>

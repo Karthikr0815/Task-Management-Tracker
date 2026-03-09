@@ -13,7 +13,11 @@ import { Task } from '../../models/task.model';
 @Component({
   selector: 'app-task-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, MatInputModule, MatButtonModule, MatSelectModule, MatDatepickerModule, MatNativeDateModule, RouterLink],
+  imports: [
+    CommonModule, ReactiveFormsModule, MatInputModule, 
+    MatButtonModule, MatSelectModule, MatDatepickerModule, 
+    MatNativeDateModule, RouterLink
+  ],
   templateUrl: './task-form.html',
   styleUrl: './task-form.css'
 })
@@ -29,7 +33,7 @@ export class TaskForm implements OnInit {
     private router: Router
   ) {
     this.taskForm = this.fb.group({
-      title: ['', Validators.required],
+      title: ['', [Validators.required, Validators.minLength(3)]],
       description: [''],
       priority: ['medium', Validators.required],
       status: ['pending', Validators.required],
@@ -51,18 +55,20 @@ export class TaskForm implements OnInit {
   onSubmit() {
     if (this.taskForm.valid) {
       const formValue = this.taskForm.value;
+      
       if (this.isEditMode && this.taskId) {
         const updatedTask: Task = { ...formValue, id: this.taskId };
         this.taskService.updateTask(updatedTask);
       } else {
-        const newTask: Task = { ...formValue, id: this.generateId() };
+        const newTask: Task = { 
+            ...formValue, 
+            id: Math.random().toString(36).substr(2, 9) // Generate unique ID
+        };
         this.taskService.addTask(newTask);
       }
+      
+      // Navigate back to the dashboard to see the updated list
       this.router.navigate(['/tasks']);
     }
-  }
-
-  generateId() {
-    return Math.random().toString(36).substr(2, 9);
   }
 }

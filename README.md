@@ -1,59 +1,254 @@
-# AngularTaskTracker
+# 📋 Task Management Tracker
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.1.
+A modern, responsive, and fully functional **Task Management Tracker** built using **Angular 21** and **Angular Material**.
 
-## Development server
+This project uses a standalone component architecture with local storage for data persistence to simulate real-world task management features like creating, viewing, and updating tasks.
 
-To start a local development server, run:
+---
+
+# ✨ Features
+
+### 📝 Task Creation
+Users can create new tasks with details like title, description, priority, and due date.
+
+### 📋 Task Viewing
+View a comprehensive list of all your created tasks in a table format with easy-to-read statuses and priorities.
+
+### ✏️ Edit & Update Tasks
+Modify existing task details, change priorities, or update due dates.
+
+### ❌ Delete Tasks
+Remove tasks that are no longer needed from the tracker.
+
+### 🎨 Modern UI/UX
+Styled using **Angular Material components** for a clean, responsive, and intuitive user experience.
+
+---
+
+# 🛠 Technology Stack
+
+| Technology | Description |
+|------------|-------------|
+| Angular | Frontend framework |
+| Angular Material | UI component library |
+| Local Storage | Data persistence |
+| CSS | Styling |
+| Jasmine / Karma | Unit testing |
+
+**Versions Used**
+
+- Angular `v18.0.0`
+- Node.js `v18+`
+- npm `v9+`
+
+---
+
+## 🏗️ Architecture Diagram
+
+```mermaid
+graph TD
+    User([👤 User / Browser])
+
+    subgraph "💻 Frontend (Angular 21)"
+        UI[🧩 Components<br/>(Task Form, List, Detail)]
+        Services[⚙️ Services<br/>(TaskService for state & local storage)]
+        Pipes[🚰 Pipes<br/>(Filter Tasks)]
+        Directives[✨ Directives<br/>(Highlight Overdue/Priority)]
+        Models[📦 Models<br/>(Task Interfaces)]
+    end
+
+    subgraph "⚙️ Data Persistence"
+        LocalStorage[(📁 Browser Local Storage)]
+    end
+
+    User -->|Interacts with| UI
+    UI -->|Injects| Services
+    Services -->|Reads/Writes| LocalStorage
+    UI -->|Transforms data| Pipes
+    UI -->|Enhances UI| Directives
+```
+
+---
+
+# 🚀 Getting Started
+
+Follow the instructions below to run the project locally.
+
+---
+
+# 📋 Prerequisites
+
+Make sure you have the following installed:
+
+### Install Node.js
+Download from:
+
+```
+[https://nodejs.org](https://nodejs.org)
+```
+
+Check versions:
+
+```bash
+node -v
+npm -v
+```
+
+### Install Angular CLI
+
+```bash
+npm install -g @angular/cli
+```
+
+Verify installation:
+
+```bash
+ng version
+```
+
+---
+
+# 📥 Installation
+
+### 1️⃣ Clone the repository
+
+```bash
+git clone <your-repository-url>
+```
+
+### 2️⃣ Navigate to the project folder
+
+```bash
+cd Task_Management_Tracker_L-T
+```
+
+### 3️⃣ Install project dependencies
+
+```bash
+npm install
+```
+
+---
+
+# 💻 Run the Project Locally
+
+Run the following command in the project root directory.
+
+```bash
+npm start
+```
+
+or
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Angular development server will start at:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
+# 🌐 Open the Application
+
+Once the server is running, open your browser:
+
+```
+http://localhost:4200
 ```
 
-## Building
+The application supports **live reload**, so changes in code will automatically refresh the page.
 
-To build the project run:
+---
 
-```bash
-ng build
+# 📂 Project Structure
+
+```
+Task_Management_Tracker_L-T
+│
+├── src/
+│   ├── app/
+│   │   ├── components/
+│   │   │   ├── navbar
+│   │   │   ├── task-detail
+│   │   │   ├── task-form
+│   │   │   └── task-list
+│   │   │
+│   │   ├── directives/
+│   │   │   ├── highlight.directive.ts
+│   │   │
+│   │   ├── guards/
+│   │   │   ├── task-edit.guard.ts
+│   │   │
+│   │   ├── models/
+│   │   │   ├── category.model.ts
+│   │   │   ├── task.model.ts
+│   │   │   └── user.model.ts
+│   │   │
+│   │   ├── pipes/
+│   │   │   ├── filter-tasks.pipe.ts
+│   │   │
+│   │   ├── services/
+│   │   │   ├── task.service.ts
+│   │   │
+│   │   └── app.routes.ts
+│
+└── package.json
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+# 📦 Important Files
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### `services/task.service.ts`
+
+Handles **task state and local storage logic**.
+
+### `app.routes.ts`
+
+Defines the **application routing**.
+
+---
+
+# 🧪 Testing
+
+Run unit tests:
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+# 📦 Build for Production
+
+To generate a production build:
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+The compiled files will be generated inside:
 
-## Additional Resources
+```
+dist/
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
+
+# 👨💻 Development Notes
+
+* Angular Material is used for all major UI components (cards, forms, tables).
+* State is maintained locally via `localStorage` for ease of development and demonstration.
+* CSS is used for styling and responsive layouts.
+
+---
+
+# ⭐ Future Improvements
+
+* Add a mock backend like JSON Server for real REST API interaction.
+* Implement user authentication.
+* Categorize tasks via categories.
