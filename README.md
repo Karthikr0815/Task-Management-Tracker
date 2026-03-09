@@ -50,15 +50,15 @@ graph TD
     User([👤 User / Browser])
 
     subgraph "💻 Frontend (Angular 21)"
-        UI[🧩 Components<br/>(Task Form, List, Detail)]
-        Services[⚙️ Services<br/>(TaskService for state & local storage)]
-        Pipes[🚰 Pipes<br/>(Filter Tasks)]
-        Directives[✨ Directives<br/>(Highlight Overdue/Priority)]
-        Models[📦 Models<br/>(Task Interfaces)]
+        UI["🧩 Components<br/>(Task Form, List, Detail)"]
+        Services["⚙️ Services<br/>(TaskService for state & local storage)"]
+        Pipes["🚰 Pipes<br/>(Filter Tasks)"]
+        Directives["✨ Directives<br/>(Highlight Overdue/Priority)"]
+        Models["📦 Models<br/>(Task Interfaces)"]
     end
 
     subgraph "⚙️ Data Persistence"
-        LocalStorage[(📁 Browser Local Storage)]
+        LocalStorage[("📁 Browser Local Storage")]
     end
 
     User -->|Interacts with| UI
